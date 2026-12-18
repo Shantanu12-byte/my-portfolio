@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import ContactForm from '@/components/ContactForm'
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
                     variants={fadeUp} initial="hidden" animate="visible"
                     className="flex flex-col items-center text-center gap-6 mb-16"
                 >
-                    <Link href="/" className="px-4 py-1.5 rounded-full glass text-[10px] text-white/40 tracking-widest uppercase hover:text-white transition-all">
+                    <Link to="/" className="px-4 py-1.5 rounded-full glass text-[10px] text-white/40 tracking-widest uppercase hover:text-white transition-all">
                         ← Back to Home
                     </Link>
                     <h1 className="text-5xl sm:text-7xl font-bold tracking-tight">

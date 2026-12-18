@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer/Switzer-VariableItalic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --sky-deep: #08233E;
+  --sky-blue: #2F8FE0;
+  --sky-light: #7CC4F5;
+  --cloud-white: #F5F9FC;
+  --cloud-muted: #C9DCEB;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+}
+
+@layer base {
+  html {
+    color: var(--cloud-white);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.glass-surface {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 36px rgba(8, 35, 62, 0.22);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(8, 35, 62, 0.32);
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* From Uiverse.io by mymiamo - https://uiverse.io/mymiamo/yellow-rattlesnake-26
+   MIT License, Copyright (c) mymiamo (Eray Durupınar) */
+.uiverse-pill-menu {
+  width: calc(100% - 20px);
+  max-width: 520px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 25, 70, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(5, 11, 43, 0.35);
+  padding: 6px;
+  border-radius: 99rem;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 50;
+  position: relative;
+}
+
+.uiverse-pill-menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 6px;
+  border-radius: 999rem;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.uiverse-pill-menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.uiverse-pill-menu a svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.uiverse-pill-menu a span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+@media (max-width: 639px) {
+  .uiverse-pill-menu a span {
+    display: none;
+  }
+  .uiverse-pill-menu a {
+    padding: 10px 6px;
+  }
+}
+
+.uiverse-pill-menu a.active {
+  background: #ffffff;
+  color: var(--sky-deep);
+  box-shadow: 0 4px 14px rgba(8, 35, 62, 0.2);
+}
+
+.uiverse-pill-menu a:active {
+  transform: scale(0.98);
+}
+
+.night-sky-base {
+  background-position: center bottom;
+}
+
+@media (max-width: 639px) {
+  .night-sky-base {
+    background-position: 60% bottom;
+  }
+}
+
+@keyframes night-twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes night-moon-float {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes night-cloud-drift {
+  0% {
+    transform: translateX(-35vw);
+  }
+  100% {
+    transform: translateX(115vw);
+  }
+}
+
+@keyframes night-firefly-blink {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes night-shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(28deg) translateX(-180px);
+  }
+  3% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0;
+    transform: rotate(28deg) translateX(280px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(28deg) translateX(280px);
+  }
+}
+
+@keyframes night-lantern-pulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes night-windmill-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .night-sparkle {
+    animation-name: night-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .night-moon {
+    animation: night-moon-float 8s ease-in-out infinite;
+  }
+
+  .night-cloud-1 {
+    animation: night-cloud-drift 60s linear infinite;
+  }
+
+  .night-cloud-2 {
+    animation: night-cloud-drift 75s linear infinite;
+  }
+
+  .night-cloud-3 {
+    animation: night-cloud-drift 90s linear infinite;
+  }
+
+  .night-firefly {
+    animation-name: night-firefly-blink;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .night-shooting-star {
+    animation-name: night-shooting-star;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+  }
+
+  .night-lantern-glow {
+    animation: night-lantern-pulse 4s ease-in-out infinite;
+  }
+
+  .night-windmill-blades {
+    animation: night-windmill-spin 14s linear infinite;
+  }
+}
