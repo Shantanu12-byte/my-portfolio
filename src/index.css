@@ -70,6 +70,40 @@
   box-shadow: 0 18px 44px rgba(8, 35, 62, 0.32);
 }
 
+.about-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .about-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .freelance-dot-pulse {
+    animation: freelance-pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes freelance-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
 .marquee-track:hover {
   animation-play-state: paused;
 }
